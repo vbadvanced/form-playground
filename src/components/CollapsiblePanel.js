@@ -4,7 +4,7 @@ import classNames from 'classnames';
 
 import './CollapsiblePanel.css';
 
-const noop = () => {};
+const noop = () => { };
 
 
 export function CollapsiblePanel(props) {
@@ -24,18 +24,18 @@ export function CollapsiblePanel(props) {
 
   return html`
     <div 
-      data-idx="${ idx }" 
+      data-idx="${idx}" 
       class="${classNames('cfp-collapsible-panel', { open: !collapseTo || open })}"
     >
-      <div onClick="${ collapseTo ? toggle : noop }" class="cfp-collapsible-panel-title">
-        <h1>${ title }</h1>
+      <div onClick="${collapseTo ? toggle : noop}" class="cfp-collapsible-panel-title">
+        <h1>${title}</h1>
 
-        ${ collapseTo && html`
+        ${collapseTo && html`
           <div class="cfp-collapsible-panel-actions">
             <button 
-              title="${ open ? 'Close' : 'Open' } ${ title }"
+              title="${open ? 'بستن' : 'باز کردن'}"
               class="cfp-collapsible-panel-action" 
-              onClick="${ toggle }"
+              onClick="${toggle}"
             >
               ${getIcon(collapseTo, open)}
             </button>
@@ -44,7 +44,7 @@ export function CollapsiblePanel(props) {
       </div>
 
       <div class="cfp-collapsible-panel-content">
-        ${ children }
+        ${children}
       </div>
     </div>
   `;

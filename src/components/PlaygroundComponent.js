@@ -109,10 +109,10 @@ export function PlaygroundComponent(props) {
         playgroundRef.current.off(type, event => emit(type, event));
       });
     };
-  }, [ playgroundRef ]);
+  }, [playgroundRef]);
 
   // (2) set-up layout context
-  const [ layout, setLayout ] = useState(createLayout(layoutConfig));
+  const [layout, setLayout] = useState(createLayout(layoutConfig));
 
   const getLayoutForKey = (key, defaultValue) => {
     return get(layout, key, defaultValue);
@@ -131,17 +131,17 @@ export function PlaygroundComponent(props) {
     setLayoutForKey
   };
 
-  const inputOpen = getLayoutForKey([ FORM_INPUT_IDX, 'open' ], false);
+  const inputOpen = getLayoutForKey([FORM_INPUT_IDX, 'open'], false);
   const toggleInput = () => {
-    inputOpen ? this.collapse([ FORM_INPUT_IDX ]) : this.open([ FORM_INPUT_IDX ]);
+    inputOpen ? this.collapse([FORM_INPUT_IDX]) : this.open([FORM_INPUT_IDX]);
   };
 
-  const outputOpen = getLayoutForKey([ FORM_OUTPUT_IDX, 'open' ], false);
+  const outputOpen = getLayoutForKey([FORM_OUTPUT_IDX, 'open'], false);
   const toggleOutput = () => {
-    outputOpen ? this.collapse([ FORM_OUTPUT_IDX ]) : this.open([ FORM_OUTPUT_IDX ]);
+    outputOpen ? this.collapse([FORM_OUTPUT_IDX]) : this.open([FORM_OUTPUT_IDX]);
   };
 
-  const previewOpen = getLayoutForKey([ FORM_PREVIEW_IDX, 'open' ], false);
+  const previewOpen = getLayoutForKey([FORM_PREVIEW_IDX, 'open'], false);
   const togglePreview = () => {
     previewOpen ? this.collapse() : this.open();
   };
@@ -154,11 +154,11 @@ export function PlaygroundComponent(props) {
     }
 
     if (!isArray(containers)) {
-      containers = [ containers ];
+      containers = [containers];
     }
 
     containers.map(idx => {
-      set(newLayout, [ idx, 'open' ], open);
+      set(newLayout, [idx, 'open'], open);
     });
 
     setLayout(newLayout);
@@ -167,7 +167,7 @@ export function PlaygroundComponent(props) {
   // (2.1) notify interested parties on layout changes
   useEffect(() => {
     emitter.emit('formPlayground.layoutChanged', { layout });
-  }, [ emitter, layout ]);
+  }, [emitter, layout]);
 
   // (3) attach all component containers
   useEffect(() => {
@@ -192,14 +192,14 @@ export function PlaygroundComponent(props) {
   /**
    * @param {string|Array<string>} [containers]
    */
-  this.open = function(containers) {
+  this.open = function (containers) {
     setContainersLayout(containers, true);
   };
 
   /**
    * @param {string|Array<string>} [containers]
    */
-  this.collapse = function(containers) {
+  this.collapse = function (containers) {
     return setContainersLayout(containers, false);
   };
 
@@ -208,7 +208,7 @@ export function PlaygroundComponent(props) {
 
     const bindDropTargetListeners = () => {
       const editor = playgroundRef.current.getEditor();
-      editor.on('drag.hover', function(event) {
+      editor.on('drag.hover', function (event) {
 
         const { container } = event;
 
@@ -220,7 +220,7 @@ export function PlaygroundComponent(props) {
         }
       });
 
-      editor.on('drag.out', function(event) {
+      editor.on('drag.out', function (event) {
         rootRef.current && rootRef.current.classList.remove('cfp-dragging');
       });
     };
@@ -240,29 +240,29 @@ export function PlaygroundComponent(props) {
 
   // (6) render
   return html`
-    <${LayoutContext.Provider} value=${ layoutContext }>
+    <${LayoutContext.Provider} value=${layoutContext}>
     <div ref=${rootRef} class="${classNames('cfp-root', { 'cfp-open-preview': previewOpen })}">
-      <div class="cfp-palette" ref=${ paletteContainerRef }></div>
+      <div class="cfp-palette" ref=${paletteContainerRef}></div>
       <div class="cfp-left">
-        <${CollapsiblePanel} idx="${ FORM_DEFINITION_IDX }" title="Form Definition">
-          <div class="cfp-editor-container" ref=${ editorContainerRef }></div>
+        <${CollapsiblePanel} idx="${FORM_DEFINITION_IDX}" title="ویرایشگر فرم">
+          <div class="cfp-editor-container" ref=${editorContainerRef}></div>
         </${CollapsiblePanel}>
-        <${CollapsiblePanel} open=${inputOpen} idx="${ FORM_INPUT_IDX }" title="Form Input" collapseTo="bottom" onToggle=${toggleInput}>
-          <div class="cfp-data-container" ref=${ dataContainerRef }></div>
+        <${CollapsiblePanel} open=${inputOpen} idx="${FORM_INPUT_IDX}" title="متغیرهای ورودی" collapseTo="bottom" onToggle=${toggleInput}>
+          <div class="cfp-data-container" ref=${dataContainerRef}></div>
         </${CollapsiblePanel}>
       </div>
       <div class="cfp-right">
         <${CollapsedPreview} 
-          idx=${ FORM_PREVIEW_IDX }
-          open=${ previewOpen }
-          previewContainerRef=${ previewContainerRef }
-          onTogglePreview="${ togglePreview }" 
+          idx=${FORM_PREVIEW_IDX}
+          open=${previewOpen}
+          previewContainerRef=${previewContainerRef}
+          onTogglePreview="${togglePreview}" 
         />
-        <${CollapsiblePanel} open=${outputOpen} idx="${ FORM_OUTPUT_IDX }" title="Form Output" collapseTo="bottom" onToggle=${toggleOutput}>
-          <div class="cfp-result-container" ref=${ resultContainerRef }></div>
+        <${CollapsiblePanel} open=${outputOpen} idx="${FORM_OUTPUT_IDX}" title="خروجی فرم" collapseTo="bottom" onToggle=${toggleOutput}>
+          <div class="cfp-result-container" ref=${resultContainerRef}></div>
         </${CollapsiblePanel}>
       </div>
-      <div class="cfp-properties" ref=${ propertiesContainerRef }></div>
+      <div class="cfp-properties" ref=${propertiesContainerRef}></div>
     </div>
     </${LayoutContext.Provider}>
   `;

@@ -45,8 +45,8 @@ export function CamundaFormPlayground(options) {
 
   const emitter = mitt();
 
-  const safeRef = function(fn) {
-    return function(...args) {
+  const safeRef = function (fn) {
+    return function (...args) {
       if (!playgroundRef) {
         throw new Error('Camunda Form Playground is not initialized.');
       }
@@ -72,12 +72,12 @@ export function CamundaFormPlayground(options) {
 
   // added due to current limitation of <mitt.once>
   // cf. https://github.com/developit/mitt/issues/136
-  this.once = function(type, fn) {
+  this.once = function (type, fn) {
     emitter.on(type, fn);
     emitter.on(type, emitter.off.bind(emitter, type, fn));
   };
 
-  this.destroy = function() {
+  this.destroy = function () {
     const parent = container.parentNode;
     render(null, container);
     parent && parent.removeChild(container);
@@ -86,7 +86,7 @@ export function CamundaFormPlayground(options) {
   /**
    * @param {HTMLElement} parent
    */
-  this.attachTo = function(parent) {
+  this.attachTo = function (parent) {
     if (!parent) {
       throw new Error('parent required');
     }
@@ -99,7 +99,7 @@ export function CamundaFormPlayground(options) {
     parent.appendChild(this._container);
   };
 
-  this.detach = function() {
+  this.detach = function () {
     const parentNode = container.parentNode;
 
     if (parentNode) {
@@ -133,18 +133,18 @@ export function CamundaFormPlayground(options) {
 
   this.getResultView = safeRef(() => playgroundRef.getResultView());
 
-  this._onInit = function(_ref) {
+  this._onInit = function (_ref) {
     playgroundRef = _ref;
   };
 
   render(html`
     <${PlaygroundComponent}
-      data=${ data }
-      emitter=${ emitter }
-      layoutConfig=${ layoutConfig }
-      onInit=${ this._onInit }
-      schema=${ schema }
-      ...${ restProps }
+      data=${data}
+      emitter=${emitter}
+      layoutConfig=${layoutConfig}
+      onInit=${this._onInit}
+      schema=${schema}
+      ...${restProps}
     />
   `, container
   );
